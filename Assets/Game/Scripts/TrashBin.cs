@@ -1,42 +1,163 @@
 
+using System.Collections;
 using UnityEngine;
 
 public class TrashBin : MonoBehaviour
 {
-    [Header("Kategori Tempat Sampah")]
-    public TrashCategory binCategory;
+    [Header("Bin Information")]
+    [SerializeField] private TrashCategory acceptedCategory;
 
+    [Header("References")]
+    [SerializeField] private EcoBotGameManager gameManager;
 
-    // =========================================
-    // MENDETEKSI ECO-BOT
-    // =========================================
+    [Header("Deposit Settings")]
+    [SerializeField] private float secondItemDelay = 2f;
+
+    private Coroutine depositRoutine;
+    private InventoryManager currentInventory;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // Mencari InventoryManager pada Eco-Bot
         InventoryManager inventory =
             other.GetComponentInParent<InventoryManager>();
 
-        // Jika bukan Eco-Bot, hentikan proses
         if (inventory == null)
             return;
 
-        // Jika inventaris kosong, tidak ada yang disetorkan
-        if (inventory.IsEmpty)
+        if (depositRoutine != null)
+            return;
+
+        currentInventory = inventory;
+
+        if (!inventory.HasItems())
         {
-            Debug.Log("Inventaris kosong. Tidak ada sampah untuk disetorkan.");
+            Debug.Log("Inventaris kosong.");
             return;
         }
 
-        // Mencoba menyetorkan sampah sesuai kategori tong
-        int depositedCount =
-            inventory.DepositItems(binCategory);
+        depositRoutine = StartCoroutine(
+            ProcessInventory(inventory)
+        );
+    }
 
-        // Jika tidak ada sampah yang sesuai,
-        // catat satu kesalahan penyortiran
-        if (depositedCount == 0)
+    private IEnumerator ProcessInventory(
+        InventoryManager inventory)
+    {
+        // Simpan urutan item saat memasuki DepositZone.
+        TrashItem firstItem = inventory.GetItemAt(0);
+        TrashItem secondItem = inventory.GetItemAt(1);
+
+        // Proses inventaris pertama.
+        ProcessSingleItem(inventory, firstItem);
+
+        // Jika item kedua tersedia, tunggu sebelum memprosesnya.
+        if (secondItem != null)
         {
-            inventory.RegisterWrongSort();
+            yield return new WaitForSeconds(secondItemDelay);
+
+            // Pastikan pemain masih berada di area.
+            if (currentInventory != inventory)
+            {
+                depositRoutine = null;
+                yield break;
+            }
+
+            // Pastikan item kedua masih ada di inventaris.
+            if (inventory.ContainsItem(secondItem))
+            {
+                ProcessSingleItem(inventory, secondItem);
+            }
         }
+
+        depositRoutine = null;
+        currentInventory = null;
+    }
+
+    private void ProcessSingleItem(
+        InventoryManager inventory,
+        TrashItem item)
+    {
+        if (item == null || !inventory.ContainsItem(item))
+            return;
+
+        if (item.Category == acceptedCategory)
+        {
+            bool success = inventory.RemoveDepositedItem(item);
+
+            if (!success)
+                return;
+
+            Debug.Log(
+                "Berhasil menyetorkan " + item.Category
+            );
+
+            if (gameManager != null)
+            {
+                gameManager.RegisterCorrectDeposit(
+                    acceptedCategory
+                );
+
+                gameManager.CheckWinCondition();
+            }
+            else
+            {
+                Debug.LogError(
+                    "GameManager belum dihubungkan pada " +
+                    gameObject.name
+                );
+            }
+        }
+        else
+        {
+            Debug.Log(
+                "Sampah " + item.Category +
+                " tidak sesuai dengan " + acceptedCategory
+            );
+
+            if (gameManager != null)
+            {
+                gameManager.RegisterWrongDeposit();
+            }
+            else
+            {
+                Debug.LogError(
+                    "GameManager belum dihubungkan pada " +
+                    gameObject.name
+                );
+            }
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        InventoryManager inventory =
+            other.GetComponentInParent<InventoryManager>();
+
+        if (inventory == null || inventory != currentInventory)
+            return;
+
+        currentInventory = null;
+
+        if (depositRoutine != null)
+        {
+            StopCoroutine(depositRoutine);
+            depositRoutine = null;
+
+            Debug.Log(
+                "Pemain meninggalkan DepositZone. " +
+                "Proses penyetoran berikutnya dibatalkan."
+            );
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (depositRoutine != null)
+        {
+            StopCoroutine(depositRoutine);
+            depositRoutine = null;
+        }
+
+        currentInventory = null;
     }
 }
