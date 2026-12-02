@@ -188,6 +188,27 @@ public class EcoBotGameManager : MonoBehaviour
         CheckWinCondition();
     }
 
+
+    public void AddTime(float amount)
+    {
+        if (isGameOver || hasWon)
+            return;
+
+        if (amount <= 0f)
+            return;
+
+        remainingTime += amount;
+
+        UpdateTimerUI();
+
+        Debug.Log(
+            "Power-Up Add Time aktif! Waktu bertambah " +
+            amount + " detik. Sisa waktu: " +
+            remainingTime.ToString("F1") + " detik."
+        );
+    }
+
+
     public void CheckWinCondition()
     {
         if (isGameOver || hasWon)

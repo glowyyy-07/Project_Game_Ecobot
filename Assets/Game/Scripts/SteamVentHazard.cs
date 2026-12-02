@@ -4,33 +4,23 @@ using UnityEngine;
 
 public class SteamVentHazard : MonoBehaviour
 {
-    [Header("Objek Visual")]
+    [Header("Steam References")]
     [SerializeField] private GameObject steamSmoke;
+    [SerializeField] private Collider2D steamTrigger;
 
-    [Header("Pengaturan Waktu")]
-    [SerializeField] private float interval = 5f;
+    [Header("Steam Cycle Settings")]
     [SerializeField] private float activeDuration = 2f;
+    [SerializeField] private float inactiveDuration = 3f;
 
-    [Header("Pengaturan Reposisi")]
-    [SerializeField] private float repositionDistance = 2f;
+    [Header("Knockback Settings")]
+    [SerializeField] private float knockbackForce = 6f;
+    [SerializeField] private float knockbackDuration = 0.35f;
 
-    private Collider2D steamCollider;
-    private bool isActive = false;
-    private bool playerRepositioned = false;
-
-    private void Awake()
-    {
-        steamCollider = GetComponent<Collider2D>();
-
-        if (steamSmoke != null)
-            steamSmoke.SetActive(false);
-
-        if (steamCollider != null)
-            steamCollider.enabled = false;
-    }
+    private bool isSteamActive;
 
     private void Start()
     {
+        SetSteamActive(false);
         StartCoroutine(SteamCycle());
     }
 
@@ -38,78 +28,64 @@ public class SteamVentHazard : MonoBehaviour
     {
         while (true)
         {
-            // Menunggu sampai waktu semburan berikutnya
-            yield return new WaitForSeconds(interval);
+            // Fase berhenti.
+            SetSteamActive(false);
+            yield return new WaitForSeconds(inactiveDuration);
 
-            // Mengaktifkan semburan
-            ActivateSteam();
-
-            // Menunggu durasi semburan
+            // Fase semburan.
+            SetSteamActive(true);
             yield return new WaitForSeconds(activeDuration);
-
-            // Mematikan semburan
-            DeactivateSteam();
         }
     }
 
-    private void ActivateSteam()
+    private void SetSteamActive(bool active)
     {
-        isActive = true;
-        playerRepositioned = false;
+        isSteamActive = active;
 
         if (steamSmoke != null)
-            steamSmoke.SetActive(true);
+            steamSmoke.SetActive(active);
 
-        if (steamCollider != null)
-            steamCollider.enabled = true;
+        if (steamTrigger != null)
+            steamTrigger.enabled = active;
 
-        Debug.Log("Steam Vent aktif!");
+        Debug.Log(
+            active
+                ? "Steam Vent: SEMBURAN AKTIF"
+                : "Steam Vent: SEMBURAN BERHENTI"
+        );
     }
 
-    private void DeactivateSteam()
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        isActive = false;
+        if (!isSteamActive)
+            return;
+
+        EcoBotController player =
+            other.GetComponentInParent<EcoBotController>();
+
+        if (player == null)
+            return;
+
+        Vector2 direction =
+            (player.transform.position - transform.position).normalized;
+
+        player.ApplySteamKnockback(
+            direction,
+            knockbackForce,
+            knockbackDuration
+        );
+    }
+
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+
+        isSteamActive = false;
 
         if (steamSmoke != null)
             steamSmoke.SetActive(false);
 
-        if (steamCollider != null)
-            steamCollider.enabled = false;
-
-        Debug.Log("Steam Vent tidak aktif.");
-    }
-
-    private void OnTriggerStay2D(Collider2D other)
-    {
-        if (!isActive || playerRepositioned)
-            return;
-
-        Rigidbody2D playerRb =
-            other.GetComponentInParent<Rigidbody2D>();
-
-        InventoryManager inventory =
-            other.GetComponentInParent<InventoryManager>();
-
-        // Memastikan objek yang terkena adalah Eco-Bot
-        if (playerRb == null || inventory == null)
-            return;
-
-        // Menentukan arah menjauh dari sumber uap
-        Vector2 direction =
-            ((Vector2)playerRb.position -
-            (Vector2)transform.position).normalized;
-
-        // Jika tepat di tengah, gunakan arah default
-        if (direction == Vector2.zero)
-            direction = Vector2.up;
-
-        // Memindahkan Eco-Bot menjauh dari Steam Vent
-        playerRb.position += direction * repositionDistance;
-
-        playerRepositioned = true;
-
-        Debug.Log(
-            "Eco-Bot terkena Steam Vent dan dipindahkan!"
-        );
+        if (steamTrigger != null)
+            steamTrigger.enabled = false;
     }
 }

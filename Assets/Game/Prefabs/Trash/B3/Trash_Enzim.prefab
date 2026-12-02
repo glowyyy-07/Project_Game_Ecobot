@@ -3,16 +3,16 @@
 --- !u!1 &4335940251658881349
 GameObject:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 3602945807338037122, guid: 4989385944a6ee64e94f087cf4b88268, type: 3}
+  m_PrefabInstance: {fileID: 6244419142891498468}
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4667921730952112591}
   - component: {fileID: 8799460642866520306}
   - component: {fileID: 3998946498829004758}
-  - component: {fileID: 6287115317771446648}
   - component: {fileID: -3153367667453294960}
+  - component: {fileID: 6287115317771446648}
   m_Layer: 9
   m_Name: Trash_Enzim
   m_TagString: Trash
@@ -23,13 +23,13 @@ GameObject:
 --- !u!4 &4667921730952112591
 Transform:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 9022070773198809529, guid: 4989385944a6ee64e94f087cf4b88268, type: 3}
+  m_PrefabInstance: {fileID: 6244419142891498468}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4335940251658881349}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.02, y: 2.73654, z: 0}
+  m_LocalPosition: {x: -3.55812, y: 5.12896, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -39,8 +39,8 @@ Transform:
 SpriteRenderer:
   serializedVersion: 3
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 405829450638406981, guid: 4989385944a6ee64e94f087cf4b88268, type: 3}
+  m_PrefabInstance: {fileID: 6244419142891498468}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4335940251658881349}
   m_Enabled: 1
@@ -98,8 +98,8 @@ SpriteRenderer:
 --- !u!58 &3998946498829004758
 CircleCollider2D:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 8030610964534322537, guid: 4989385944a6ee64e94f087cf4b88268, type: 3}
+  m_PrefabInstance: {fileID: 6244419142891498468}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4335940251658881349}
   m_Enabled: 1
@@ -125,32 +125,18 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.4
---- !u!114 &6287115317771446648
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4335940251658881349}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b06bd9a5c41248408ff0ea671eca879, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TrashItem
-  trashName: Enzim
-  category: 2
+  m_Radius: 0.6
 --- !u!50 &-3153367667453294960
 Rigidbody2D:
   serializedVersion: 5
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 4979621315271566664, guid: 4989385944a6ee64e94f087cf4b88268, type: 3}
+  m_PrefabInstance: {fileID: 6244419142891498468}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4335940251658881349}
   m_BodyType: 1
@@ -172,3 +158,73 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &6287115317771446648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 38269939566058650, guid: 4989385944a6ee64e94f087cf4b88268, type: 3}
+  m_PrefabInstance: {fileID: 6244419142891498468}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4335940251658881349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b06bd9a5c41248408ff0ea671eca879, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrashItem
+  category: 2
+--- !u!1001 &6244419142891498468
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3602945807338037122, guid: 4989385944a6ee64e94f087cf4b88268, type: 3}
+      propertyPath: m_Name
+      value: Trash_Enzim
+      objectReference: {fileID: 0}
+    - target: {fileID: 9022070773198809529, guid: 4989385944a6ee64e94f087cf4b88268, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.55812
+      objectReference: {fileID: 0}
+    - target: {fileID: 9022070773198809529, guid: 4989385944a6ee64e94f087cf4b88268, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.12896
+      objectReference: {fileID: 0}
+    - target: {fileID: 9022070773198809529, guid: 4989385944a6ee64e94f087cf4b88268, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9022070773198809529, guid: 4989385944a6ee64e94f087cf4b88268, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9022070773198809529, guid: 4989385944a6ee64e94f087cf4b88268, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9022070773198809529, guid: 4989385944a6ee64e94f087cf4b88268, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9022070773198809529, guid: 4989385944a6ee64e94f087cf4b88268, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9022070773198809529, guid: 4989385944a6ee64e94f087cf4b88268, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9022070773198809529, guid: 4989385944a6ee64e94f087cf4b88268, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9022070773198809529, guid: 4989385944a6ee64e94f087cf4b88268, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4989385944a6ee64e94f087cf4b88268, type: 3}

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6390321407348502059}
   - component: {fileID: 390558817769075499}
   - component: {fileID: 4818729239965649776}
+  - component: {fileID: 6424441977097860412}
   m_Layer: 11
   m_Name: Hazard_OilSpill
   m_TagString: Hazard
@@ -78,9 +79,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 1331587573
-  m_SortingLayer: 7
-  m_SortingOrder: 0
+  m_SortingLayerID: -1054343721
+  m_SortingLayer: 2
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: f15cdb49231cd5649932cfae5fc1317e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -91,7 +92,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
   m_BlendShapeWeights: []
 --- !u!58 &4818729239965649776
 CircleCollider2D:
@@ -127,5 +128,19 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.7
+  m_Offset: {x: 0, y: 0.09}
+  m_Radius: 0.26
+--- !u!114 &6424441977097860412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 427190273516641812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9979644e629c9a438107c8fdee7b251, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OilSpillHazard
+  slowDuration: 4
+  slowMultiplier: 0.5
