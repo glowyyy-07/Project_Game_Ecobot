@@ -26,6 +26,18 @@ public class EcoBotController : MonoBehaviour
 
     private bool isDashing;
     private float dashTimer;
+
+    [Header("Hazard Effects")]
+    private float slowTimer;
+    private float currentSlowMultiplier = 1f;
+
+    [Header("Drone Stun Settings")]
+    [SerializeField] private float stunnedOpacity = 0.4f;
+
+    private float stunTimer;
+    private bool isStunned;
+    private Color originalColor;
+
     private string lastSpriteName;
 
     private static readonly int MoveX = Animator.StringToHash("MoveX");
@@ -43,14 +55,20 @@ public class EcoBotController : MonoBehaviour
 
         if (spriteRenderer == null)
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        
+        if (spriteRenderer != null)
+        {
+            originalColor = spriteRenderer.color;
+        }
     }
 
     private void Update()
     {
-        UpdateDashTimer();
         ReadMovementInput();
         UpdateAnimator();
-        LogSpriteChange();
+        UpdateDashTimer();
+        UpdateSlowTimer();
+        UpdateStunTimer();
     }
 
     private void FixedUpdate()
@@ -60,7 +78,7 @@ public class EcoBotController : MonoBehaviour
 
     private void ReadMovementInput()
     {
-        if (joystick == null || isDashing)
+        if (joystick == null || isDashing || isStunned)
         {
             movementDirection = Vector2.zero;
             return;
@@ -89,10 +107,28 @@ public class EcoBotController : MonoBehaviour
 
     private void MoveCharacter()
     {
+        if (isStunned)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        float currentSpeedMultiplier = currentSlowMultiplier;
+
         if (isDashing)
-            rb.linearVelocity = lastFacingDirection * dashSpeed;
+        {
+            rb.linearVelocity =
+                lastFacingDirection *
+                dashSpeed *
+                currentSpeedMultiplier;
+        }
         else
-            rb.linearVelocity = movementDirection * moveSpeed;
+        {
+            rb.linearVelocity =
+                movementDirection *
+                moveSpeed *
+                currentSpeedMultiplier;
+        }
     }
 
     private void UpdateAnimator()
@@ -110,14 +146,13 @@ public class EcoBotController : MonoBehaviour
 
     public void OnDashButtonPressed()
     {
-        if (isDashing)
+        if (isDashing || isStunned)
             return;
 
         isDashing = true;
         dashTimer = dashDuration;
         movementDirection = Vector2.zero;
 
-        // Percepat animator supaya seluruh frame Dash selesai dalam dashDuration
         if (animator != null && dashDuration > 0f)
             animator.speed = dashClipLength / dashDuration;
     }
@@ -135,6 +170,93 @@ public class EcoBotController : MonoBehaviour
 
             if (animator != null)
                 animator.speed = 1f;
+        }
+    }
+
+    public void ApplyOilSlow(float duration, float multiplier)
+    {
+        // Jangan memperpanjang efek jika Eco-Bot masih dalam kondisi lambat.
+        if (slowTimer > 0f)
+            return;
+
+        slowTimer = duration;
+        currentSlowMultiplier = Mathf.Clamp(multiplier, 0.1f, 1f);
+
+        Debug.Log(
+            $"Oil Spill aktif selama {slowTimer:F1} detik. " +
+            $"Kecepatan: {currentSlowMultiplier * 100f}%"
+        );
+    }
+
+    public void ApplyDroneStun(float duration)
+    {
+        if (isStunned)
+            return;
+
+        isStunned = true;
+        stunTimer = duration;
+
+        movementDirection = Vector2.zero;
+
+        // Hentikan Dash jika sedang berlangsung.
+        isDashing = false;
+        dashTimer = 0f;
+
+        if (animator != null)
+        {
+            animator.speed = 1f;
+            animator.SetBool(IsDashing, false);
+            animator.SetBool(IsMoving, false);
+        }
+
+        // Turunkan opacity Eco-Bot.
+        if (spriteRenderer != null)
+        {
+            Color color = originalColor;
+            color.a = stunnedOpacity;
+            spriteRenderer.color = color;
+        }
+
+        Debug.Log("Eco-Bot terkena stun!");
+    }
+
+    private void UpdateStunTimer()
+    {
+        if (!isStunned)
+            return;
+
+        stunTimer -= Time.deltaTime;
+
+        if (stunTimer <= 0f)
+        {
+            stunTimer = 0f;
+            isStunned = false;
+
+            // Kembalikan opacity Eco-Bot.
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.color = originalColor;
+            }
+
+            Debug.Log(
+                "Stun selesai. Eco-Bot kembali normal."
+            );
+        }
+    }
+
+    private void UpdateSlowTimer()
+    {
+        if (slowTimer <= 0f)
+            return;
+
+        slowTimer -= Time.deltaTime;
+
+        if (slowTimer <= 0f)
+        {
+            slowTimer = 0f;
+            currentSlowMultiplier = 1f;
+
+            Debug.Log("Efek Oil Spill selesai.");
         }
     }
 

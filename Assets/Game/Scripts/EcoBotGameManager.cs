@@ -6,6 +6,7 @@ public class EcoBotGameManager : MonoBehaviour
     [Header("Game Settings")]
     [SerializeField] private int targetScore = 500;
     [SerializeField] private int maxErrors = 3;
+    [SerializeField] private float startingTime = 120f;
 
     [Header("Player Status")]
     [SerializeField] private int score = 0;
@@ -15,6 +16,9 @@ public class EcoBotGameManager : MonoBehaviour
     [Header("UI References")]
     [SerializeField] private GameUIManager gameUIManager;
 
+    private float remainingTime;
+    private int lastDisplayedSecond = -1;
+
     private bool isGameOver;
     private bool hasWon;
 
@@ -22,15 +26,50 @@ public class EcoBotGameManager : MonoBehaviour
     public int TargetScore => targetScore;
     public float Battery => battery;
     public int Errors => errors;
+    public float RemainingTime => remainingTime;
     public bool IsGameOver => isGameOver;
     public bool HasWon => hasWon;
 
     private void Start()
     {
-        UpdateUI();
+        remainingTime = startingTime;
+
+        UpdateAllUI();
     }
 
-    private void UpdateUI()
+    private void Update()
+    {
+        if (isGameOver || hasWon)
+            return;
+
+        UpdateGameTimer();
+    }
+
+    private void UpdateGameTimer()
+    {
+        if (remainingTime <= 0f)
+        {
+            remainingTime = 0f;
+            UpdateTimerUI();
+            GameOver();
+            return;
+        }
+
+        remainingTime -= Time.deltaTime;
+
+        if (remainingTime < 0f)
+            remainingTime = 0f;
+
+        int currentSecond = Mathf.CeilToInt(remainingTime);
+
+        if (currentSecond != lastDisplayedSecond)
+            UpdateTimerUI();
+
+        if (remainingTime <= 0f)
+            GameOver();
+    }
+
+    private void UpdateAllUI()
     {
         if (gameUIManager == null)
         {
@@ -40,6 +79,17 @@ public class EcoBotGameManager : MonoBehaviour
 
         gameUIManager.UpdateScore(score);
         gameUIManager.UpdateErrors(errors);
+        gameUIManager.UpdateBattery(battery);
+        UpdateTimerUI();
+    }
+
+    private void UpdateTimerUI()
+    {
+        if (gameUIManager == null)
+            return;
+
+        gameUIManager.UpdateTimer(remainingTime);
+        lastDisplayedSecond = Mathf.CeilToInt(remainingTime);
     }
 
     public void RegisterCorrectDeposit(TrashCategory category)
@@ -70,7 +120,10 @@ public class EcoBotGameManager : MonoBehaviour
 
         score += scoreReward;
         battery = Mathf.Clamp(battery + batteryReward, 0f, 100f);
-        UpdateUI();
+
+        UpdateAllUI();
+
+        CheckWinCondition();
 
         Debug.Log(
             "Berhasil memilah " + category +
@@ -85,14 +138,14 @@ public class EcoBotGameManager : MonoBehaviour
             return;
 
         errors++;
-        UpdateUI();
+
+        if (gameUIManager != null)
+            gameUIManager.UpdateErrors(errors);
 
         Debug.Log("Kesalahan: " + errors + "/" + maxErrors);
 
         if (errors >= maxErrors)
-        {
             GameOver();
-        }
     }
 
     public void ReduceBattery(float amount)
@@ -102,12 +155,13 @@ public class EcoBotGameManager : MonoBehaviour
 
         battery = Mathf.Clamp(battery - amount, 0f, 100f);
 
+        if (gameUIManager != null)
+            gameUIManager.UpdateBattery(battery);
+
         Debug.Log("Baterai: " + battery + "%");
 
         if (battery <= 0f)
-        {
             GameOver();
-        }
     }
 
     public void AddBattery(float amount)
@@ -116,6 +170,9 @@ public class EcoBotGameManager : MonoBehaviour
             return;
 
         battery = Mathf.Clamp(battery + amount, 0f, 100f);
+
+        if (gameUIManager != null)
+            gameUIManager.UpdateBattery(battery);
     }
 
     public void AddScore(int amount)
@@ -124,6 +181,11 @@ public class EcoBotGameManager : MonoBehaviour
             return;
 
         score += amount;
+
+        if (gameUIManager != null)
+            gameUIManager.UpdateScore(score);
+
+        CheckWinCondition();
     }
 
     public void CheckWinCondition()
@@ -132,9 +194,7 @@ public class EcoBotGameManager : MonoBehaviour
             return;
 
         if (score >= targetScore)
-        {
             Debug.Log("Target skor tercapai! Pintu keluar terbuka.");
-        }
     }
 
     public void GameOver()
@@ -143,6 +203,7 @@ public class EcoBotGameManager : MonoBehaviour
             return;
 
         isGameOver = true;
+
         Debug.Log("GAME OVER!");
     }
 
@@ -155,6 +216,7 @@ public class EcoBotGameManager : MonoBehaviour
             return;
 
         hasWon = true;
+
         Debug.Log("VICTORY! Eco-Bot berhasil menyelesaikan misi.");
     }
 }

@@ -11,15 +11,15 @@ public class InventoryManager : MonoBehaviour
     [Header("Inventory UI")]
     [SerializeField] private Image[] slotIcons;
 
+    [Header("Category Indicator UI")]
+    [SerializeField] private WasteIndicatorUI wasteIndicatorUI;
+
     private readonly List<TrashItem> items =
         new List<TrashItem>();
 
     public int CurrentCount => items.Count;
     public int MaxCapacity => maxCapacity;
     public bool IsFull => items.Count >= maxCapacity;
-
-    [Header("Status Permainan")]
-    public float battery = 100f;
 
     public IReadOnlyList<TrashItem> Items => items;
 
@@ -115,5 +115,9 @@ public class InventoryManager : MonoBehaviour
                 slotIcons[i].enabled = false;
             }
         }
+        if (wasteIndicatorUI != null)
+            {
+                wasteIndicatorUI.UpdateIndicators(items);
+            }
     }
 }

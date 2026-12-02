@@ -18,12 +18,14 @@ public class TrashBin : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        // Hanya collider utama Eco-Bot yang boleh memulai penyetoran.
         InventoryManager inventory =
-            other.GetComponentInParent<InventoryManager>();
+            other.GetComponent<InventoryManager>();
 
         if (inventory == null)
             return;
 
+        // Cegah proses penyetoran ganda.
         if (depositRoutine != null)
             return;
 
@@ -94,7 +96,7 @@ public class TrashBin : MonoBehaviour
             if (gameManager != null)
             {
                 gameManager.RegisterCorrectDeposit(
-                    acceptedCategory
+                    item.Category
                 );
 
                 gameManager.CheckWinCondition();

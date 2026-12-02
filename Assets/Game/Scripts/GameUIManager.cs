@@ -13,6 +13,13 @@ public class GameUIManager : MonoBehaviour
     [SerializeField] private Sprite emptySprite;
     [SerializeField] private Sprite crossSprite;
 
+    [Header("Battery UI")]
+    [SerializeField] private Image batteryBarFill;
+    [SerializeField] private TMP_Text batteryPercentage;
+
+    [Header("Timer UI")]
+    [SerializeField] private TMP_Text timerText;
+
     public void UpdateScore(int score)
     {
         if (scoreText == null)
@@ -33,6 +40,34 @@ public class GameUIManager : MonoBehaviour
 
             errorIndicators[i].sprite =
                 i < errors ? crossSprite : emptySprite;
+        }
+    }
+
+    public void UpdateBattery(float battery)
+    {
+        battery = Mathf.Clamp(battery, 0f, 100f);
+
+        if (batteryBarFill != null)
+            batteryBarFill.fillAmount = battery / 100f;
+
+        if (batteryPercentage != null)
+            batteryPercentage.text =
+                Mathf.CeilToInt(battery) + "%";
+    }
+
+    public void UpdateTimer(float remainingTime)
+    {
+        remainingTime = Mathf.Max(remainingTime, 0f);
+
+        int totalSeconds = Mathf.CeilToInt(remainingTime);
+        int minutes = totalSeconds / 60;
+        int seconds = totalSeconds % 60;
+
+        if (timerText != null)
+        {
+            timerText.text =
+                minutes.ToString("00") + ":" +
+                seconds.ToString("00");
         }
     }
 }
