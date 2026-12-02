@@ -24,6 +24,17 @@ public class EcoBotController : MonoBehaviour
     [SerializeField] private float dashSpeed = 8f;
     [SerializeField] private float dashDuration = 0.2f;
     [SerializeField] private float dashClipLength = 0.8f;
+    [SerializeField] private float dashCooldown = 3f;
+
+    private float dashCooldownTimer;
+
+    public bool CanDash =>
+        !isDashing &&
+        !isStunned &&
+        knockbackTimer <= 0f &&
+        dashCooldownTimer <= 0f;
+
+    public float DashCooldownRemaining => dashCooldownTimer;
 
     [Header("Hazard Effects")]
     private float slowTimer;
@@ -77,6 +88,7 @@ public class EcoBotController : MonoBehaviour
         ReadMovementInput();
         UpdateAnimator();
         UpdateDashTimer();
+        UpdateDashCooldown();
         UpdateSlowTimer();
         UpdateStunTimer();
         UpdateKnockbackTimer();
@@ -171,15 +183,19 @@ public class EcoBotController : MonoBehaviour
 
     public void OnDashButtonPressed()
     {
-        if (isDashing || isStunned || knockbackTimer > 0f)
+        if (!CanDash)
             return;
 
         isDashing = true;
         dashTimer = dashDuration;
+        dashCooldownTimer = dashCooldown;
+
         movementDirection = Vector2.zero;
 
         if (animator != null && dashDuration > 0f)
             animator.speed = dashClipLength / dashDuration;
+
+        Debug.Log("Dash digunakan! Cooldown dimulai.");
     }
 
     private void UpdateDashTimer()
@@ -196,6 +212,17 @@ public class EcoBotController : MonoBehaviour
             if (animator != null)
                 animator.speed = 1f;
         }
+    }
+
+    private void UpdateDashCooldown()
+    {
+        if (dashCooldownTimer <= 0f)
+            return;
+
+        dashCooldownTimer -= Time.deltaTime;
+
+        if (dashCooldownTimer < 0f)
+            dashCooldownTimer = 0f;
     }
 
     public void ApplyOilSlow(float duration, float multiplier)
