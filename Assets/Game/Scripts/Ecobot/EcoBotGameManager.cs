@@ -16,6 +16,10 @@ public class EcoBotGameManager : MonoBehaviour
     [Header("UI References")]
     [SerializeField] private GameUIManager gameUIManager;
 
+    [Header("Player References")]
+    [SerializeField] private EcoBotController playerController;
+    [SerializeField] private Animator playerAnimator;
+
     private float remainingTime;
     private int lastDisplayedSecond = -1;
 
@@ -215,7 +219,10 @@ public class EcoBotGameManager : MonoBehaviour
             return;
 
         if (score >= targetScore)
+        {
             Debug.Log("Target skor tercapai! Pintu keluar terbuka.");
+            WinGame();
+        }
     }
 
     public void GameOver()
@@ -224,6 +231,14 @@ public class EcoBotGameManager : MonoBehaviour
             return;
 
         isGameOver = true;
+
+        // Hentikan pergerakan EcoBot.
+        if (playerController != null)
+            playerController.enabled = false;
+
+        // Jalankan animasi Defeat.
+        if (playerAnimator != null)
+            playerAnimator.SetTrigger("Defeat");
 
         Debug.Log("GAME OVER!");
     }
@@ -237,6 +252,14 @@ public class EcoBotGameManager : MonoBehaviour
             return;
 
         hasWon = true;
+
+        // Hentikan pergerakan EcoBot.
+        if (playerController != null)
+            playerController.enabled = false;
+
+        // Jalankan animasi Victory.
+        if (playerAnimator != null)
+            playerAnimator.SetTrigger("Victory");
 
         Debug.Log("VICTORY! Eco-Bot berhasil menyelesaikan misi.");
     }
