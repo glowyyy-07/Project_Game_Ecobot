@@ -1,121 +1,66 @@
-
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
-using TMPro;
+using TMPro; // Hapus baris ini jika tidak memakai TextMeshPro untuk teks persentase
 
 public class SettingsController : MonoBehaviour
 {
     [Header("Audio Mixer")]
     public AudioMixer audioMixer;
 
-    [Header("Volume Sliders")]
+    [Header("UI Sliders")]
     public Slider musicSlider;
     public Slider sfxSlider;
 
-    [Header("Percentage Text")]
+    [Header("Teks Persentase (Opsional)")]
     public TMP_Text musicPercentText;
     public TMP_Text sfxPercentText;
 
-    private const string MUSIC_KEY = "MusicVolume";
-    private const string SFX_KEY = "SFXVolume";
+    private const string BGM_PARAM = "BGMVolume";
+    private const string SFX_PARAM = "SFXVolume";
 
-    private void Awake()
+    private void Start()
     {
-        // Ambil volume yang tersimpan
-        float music = PlayerPrefs.GetFloat(MUSIC_KEY, 0.8f);
-        float sfx = PlayerPrefs.GetFloat(SFX_KEY, 0.7f);
+        // Ambil nilai tersimpan (default 0.8 = 80%, 0.7 = 70%)
+        float savedMusic = PlayerPrefs.GetFloat(BGM_PARAM, 0.8f);
+        float savedSFX = PlayerPrefs.GetFloat(SFX_PARAM, 0.7f);
 
-        // Atur nilai awal slider
-        musicSlider.SetValueWithoutNotify(music);
-        sfxSlider.SetValueWithoutNotify(sfx);
+        // Pasang nilai awal ke Slider
+        if (musicSlider != null)
+        {
+            musicSlider.value = savedMusic;
+            musicSlider.onValueChanged.AddListener(SetMusicVolume);
+        }
 
-        // Tampilkan persentase awal
-        UpdateMusicText(music);
-        UpdateSFXText(sfx);
+        if (sfxSlider != null)
+        {
+            sfxSlider.value = savedSFX;
+            sfxSlider.onValueChanged.AddListener(SetSFXVolume);
+        }
 
-        // Terapkan volume awal
-        ApplyMusicVolume(music);
-        ApplySFXVolume(sfx);
-
-        // Hubungkan slider dengan fungsi
-        musicSlider.onValueChanged.AddListener(SetMusicVolume);
-        sfxSlider.onValueChanged.AddListener(SetSFXVolume);
+        // Terapkan volume saat game mulai
+        SetMusicVolume(savedMusic);
+        SetSFXVolume(savedSFX);
     }
 
-    // Dipanggil setiap kali slider Music digeser
     public void SetMusicVolume(float value)
     {
-        UpdateMusicText(value);
-        ApplyMusicVolume(value);
+        // Konversi nilai slider (0.0001 - 1) ke Desibel (-80 dB - 0 dB)
+        float dB = Mathf.Log10(Mathf.Clamp(value, 0.0001f, 1f)) * 20f;
+        audioMixer.SetFloat(BGM_PARAM, dB);
+        PlayerPrefs.SetFloat(BGM_PARAM, value);
 
-        PlayerPrefs.SetFloat(MUSIC_KEY, value);
+        if (musicPercentText != null)
+            musicPercentText.text = Mathf.RoundToInt(value * 100f) + "%";
     }
 
-    // Dipanggil setiap kali slider SFX digeser
     public void SetSFXVolume(float value)
     {
-        UpdateSFXText(value);
-        ApplySFXVolume(value);
+        float dB = Mathf.Log10(Mathf.Clamp(value, 0.0001f, 1f)) * 20f;
+        audioMixer.SetFloat(SFX_PARAM, dB);
+        PlayerPrefs.SetFloat(SFX_PARAM, value);
 
-        PlayerPrefs.SetFloat(SFX_KEY, value);
-    }
-
-    // Mengubah nilai Music menjadi persentase
-    private void UpdateMusicText(float value)
-    {
-        int percent = Mathf.RoundToInt(value * 100);
-        musicPercentText.text = percent + "%";
-    }
-
-    // Mengubah nilai SFX menjadi persentase
-    private void UpdateSFXText(float value)
-    {
-        int percent = Mathf.RoundToInt(value * 100);
-        sfxPercentText.text = percent + "%";
-    }
-
-    // Menerapkan volume Music
-    private void ApplyMusicVolume(float value)
-    {
-        if (audioMixer != null)
-        {
-            audioMixer.SetFloat(
-                "MusicVolume",
-                ConvertToDecibels(value)
-            );
-        }
-    }
-
-    // Menerapkan volume SFX
-    private void ApplySFXVolume(float value)
-    {
-        if (audioMixer != null)
-        {
-            audioMixer.SetFloat(
-                "SFXVolume",
-                ConvertToDecibels(value)
-            );
-        }
-    }
-
-    // Mengubah skala 0-1 menjadi desibel
-    private float ConvertToDecibels(float value)
-    {
-        if (value <= 0.0001f)
-            return -80f;
-
-        return Mathf.Log10(value) * 20f;
-    }
-
-    private void OnApplicationPause(bool pause)
-    {
-        if (pause)
-            PlayerPrefs.Save();
-    }
-
-    private void OnApplicationQuit()
-    {
-        PlayerPrefs.Save();
+        if (sfxPercentText != null)
+            sfxPercentText.text = Mathf.RoundToInt(value * 100f) + "%";
     }
 }
