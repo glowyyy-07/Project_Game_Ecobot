@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 4174296368246764890}
   - component: {fileID: 4427400037800141254}
   - component: {fileID: 5342633343212196675}
-  - component: {fileID: 3194018063892157468}
   m_Layer: 10
   m_Name: Bin_Organic
   m_TagString: OrganicBin
@@ -79,8 +78,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 1534005909
-  m_SortingLayer: 5
+  m_SortingLayerID: 868715497
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 37050494c0ee43943aff3fb8c28f579b, type: 3}
@@ -140,16 +139,3 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.5, y: 1.5}
   m_EdgeRadius: 0
---- !u!114 &3194018063892157468
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2838468054824884697}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 51ff28f6bcd456148a5b5815192b35fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TrashBin
-  binCategory: 0

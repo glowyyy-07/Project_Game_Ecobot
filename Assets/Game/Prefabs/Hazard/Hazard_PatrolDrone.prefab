@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 1206767293972268651}
   - component: {fileID: 8474308796945443114}
   - component: {fileID: 6651965526637082392}
-  - component: {fileID: 159434211157748231}
+  - component: {fileID: 5494907267757166326}
+  - component: {fileID: 4122699467230954849}
   m_Layer: 11
   m_Name: Hazard_PatrolDrone
   m_TagString: Hazard
@@ -80,8 +81,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 1331587573
-  m_SortingLayer: 7
+  m_SortingLayerID: -1054343721
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 078adf967c10d85449ba74931d9cd500, type: 3}
@@ -153,7 +154,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &159434211157748231
+--- !u!114 &5494907267757166326
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -162,11 +163,25 @@ MonoBehaviour:
   m_GameObject: {fileID: 3009893783249035955}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2be8060856cbef140a5a8fa623131cd9, type: 3}
+  m_Script: {fileID: 11500000, guid: 2da15f44d64cca743958a486c482675e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PatrolDroneHazard
-  activationTime: 60
-  moveSpeed: 2
-  patrolRadius: 3
-  destinationDistance: 0.2
+  m_EditorClassIdentifier: Assembly-CSharp::BrokenPatrolDroneController
+  patrolPoints:
+  - {fileID: 0}
+  - {fileID: 0}
+  patrolSpeed: 2
+  waitAtPoint: 0.5
+--- !u!114 &4122699467230954849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3009893783249035955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff3d0f2573d8b5947985b9598ae2c6fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BrokenPatrolDroneHazard
   batteryDamage: 25
+  stunDuration: 1.5

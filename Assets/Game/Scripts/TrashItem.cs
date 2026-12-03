@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public enum TrashCategory
@@ -9,7 +10,8 @@ public enum TrashCategory
 
 public class TrashItem : MonoBehaviour
 {
-    [Header("Informasi Sampah")]
-    public string trashName;
-    public TrashCategory category;
+    [Header("Trash Information")]
+    [SerializeField] private TrashCategory category;
+
+    public TrashCategory Category => category;
 }
