@@ -8,7 +8,7 @@ public class MainMenuController : MonoBehaviour
     public GameObject settingsPanel;
 
     [Header("Game Scene")]
-    public string gameSceneName = "GamePlay";
+    public string gameSceneName = "AntarmukaGame";
 
     private void Start()
     {
