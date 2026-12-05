@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class BrokenPatrolDroneHazard : MonoBehaviour
@@ -7,7 +6,17 @@ public class BrokenPatrolDroneHazard : MonoBehaviour
     [SerializeField] private float batteryDamage = 25f;
     [SerializeField] private float stunDuration = 1.5f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip hitClip;
+
     private bool hasHitPlayer;
+
+    private void Awake()
+    {
+        if (sfxSource == null)
+            sfxSource = GetComponent<AudioSource>();
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -18,7 +27,7 @@ public class BrokenPatrolDroneHazard : MonoBehaviour
             return;
 
         EcoBotGameManager gameManager =
-            FindFirstObjectByType<EcoBotGameManager>();
+            FindAnyObjectByType<EcoBotGameManager>();
 
         if (gameManager == null)
         {
@@ -29,6 +38,9 @@ public class BrokenPatrolDroneHazard : MonoBehaviour
         }
 
         hasHitPlayer = true;
+
+        if (sfxSource != null && hitClip != null)
+            sfxSource.PlayOneShot(hitClip);
 
         gameManager.ReduceBattery(batteryDamage);
         player.ApplyDroneStun(stunDuration);

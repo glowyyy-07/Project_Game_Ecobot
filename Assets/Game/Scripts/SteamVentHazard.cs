@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 
@@ -16,7 +15,17 @@ public class SteamVentHazard : MonoBehaviour
     [SerializeField] private float knockbackForce = 6f;
     [SerializeField] private float knockbackDuration = 0.35f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip steamHissClip;
+
     private bool isSteamActive;
+
+    private void Awake()
+    {
+        if (sfxSource == null)
+            sfxSource = GetComponent<AudioSource>();
+    }
 
     private void Start()
     {
@@ -47,6 +56,9 @@ public class SteamVentHazard : MonoBehaviour
 
         if (steamTrigger != null)
             steamTrigger.enabled = active;
+
+        if (active && sfxSource != null && steamHissClip != null)
+            sfxSource.PlayOneShot(steamHissClip);
 
         Debug.Log(
             active
