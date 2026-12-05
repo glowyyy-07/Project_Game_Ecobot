@@ -6,7 +6,10 @@ public class EcoBotGameManager : MonoBehaviour
     [Header("Game Settings")]
     [SerializeField] private int targetScore = 500;
     [SerializeField] private int maxErrors = 3;
-    [SerializeField] private float startingTime = 120f;
+    [SerializeField] private float startingTime = 180f;
+
+    [Header("Battery Consumption")]
+    [SerializeField] private float batteryDrainPerSecond = 0.2f;
 
     [Header("Player Status")]
     [SerializeField] private int score = 0;
@@ -15,6 +18,9 @@ public class EcoBotGameManager : MonoBehaviour
 
     [Header("UI References")]
     [SerializeField] private GameUIManager gameUIManager;
+
+    [Header("Exit Door Reference")]
+    [SerializeField] private ExitDoor exitDoor;
 
     [Header("Player References")]
     [SerializeField] private EcoBotController playerController;
@@ -34,9 +40,18 @@ public class EcoBotGameManager : MonoBehaviour
     public bool IsGameOver => isGameOver;
     public bool HasWon => hasWon;
 
+   private float elapsedTime;
+    private int finalRating;
+
+    public float ElapsedTime => elapsedTime;
+    public int FinalRating => finalRating; 
+
     private void Start()
     {
         remainingTime = startingTime;
+
+        if (exitDoor != null)
+            exitDoor.SetUnlocked(score >= targetScore);
 
         UpdateAllUI();
     }
@@ -46,7 +61,30 @@ public class EcoBotGameManager : MonoBehaviour
         if (isGameOver || hasWon)
             return;
 
+        elapsedTime += Time.deltaTime;
+
         UpdateGameTimer();
+        UpdateBatteryConsumption();
+    }
+
+    private void CalculateFinalRating()
+    {
+        if (score >= 600 && elapsedTime <= 100f)
+        {
+            finalRating = 3;
+        }
+        else if (score >= 500 && elapsedTime <= 115f)
+        {
+            finalRating = 2;
+        }
+        else if (score >= 500)
+        {
+            finalRating = 1;
+        }
+        else
+        {
+            finalRating = 0;
+        }
     }
 
     private void UpdateGameTimer()
@@ -71,6 +109,19 @@ public class EcoBotGameManager : MonoBehaviour
 
         if (remainingTime <= 0f)
             GameOver();
+    }
+
+    private void UpdateBatteryConsumption()
+    {
+        if (isGameOver || hasWon)
+            return;
+
+        if (batteryDrainPerSecond <= 0f)
+            return;
+
+        ReduceBattery(
+            batteryDrainPerSecond * Time.deltaTime
+        );
     }
 
     private void UpdateAllUI()
@@ -157,20 +208,32 @@ public class EcoBotGameManager : MonoBehaviour
         if (isGameOver || hasWon)
             return;
 
+        if (amount <= 0f)
+            return;
+
         battery = Mathf.Clamp(battery - amount, 0f, 100f);
 
         if (gameUIManager != null)
             gameUIManager.UpdateBattery(battery);
 
-        Debug.Log("Baterai: " + battery + "%");
-
         if (battery <= 0f)
+        {
+            battery = 0f;
+
+            if (gameUIManager != null)
+                gameUIManager.UpdateBattery(battery);
+
             GameOver();
+            return;
+        }
     }
 
     public void AddBattery(float amount)
     {
         if (isGameOver || hasWon)
+            return;
+
+        if (amount <= 0f)
             return;
 
         battery = Mathf.Clamp(battery + amount, 0f, 100f);
@@ -220,8 +283,8 @@ public class EcoBotGameManager : MonoBehaviour
 
         if (score >= targetScore)
         {
-            Debug.Log("Target skor tercapai! Pintu keluar terbuka.");
-            WinGame();
+            if (exitDoor != null)
+                exitDoor.SetUnlocked(true);
         }
     }
 
@@ -251,16 +314,21 @@ public class EcoBotGameManager : MonoBehaviour
         if (score < targetScore)
             return;
 
+        CalculateFinalRating();
+
         hasWon = true;
 
-        // Hentikan pergerakan EcoBot.
         if (playerController != null)
             playerController.enabled = false;
 
-        // Jalankan animasi Victory.
         if (playerAnimator != null)
             playerAnimator.SetTrigger("Victory");
 
-        Debug.Log("VICTORY! Eco-Bot berhasil menyelesaikan misi.");
+        Debug.Log(
+            "VICTORY! Skor: " + score +
+            " | Waktu terpakai: " + elapsedTime.ToString("F1") +
+            " detik | Rating: " + finalRating + " bintang."
+        );
     }
+
 }

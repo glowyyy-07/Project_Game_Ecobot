@@ -1,56 +1,84 @@
+
 using System.Collections;
 using UnityEngine;
 
 public class MapTransition : MonoBehaviour
 {
-    [Header("Tujuan & Kamera")]
-    public Transform titikTujuanPlayer;      // Isi dengan Spawn_Di_Map2
-    public Vector3 posisiKameraMap2;         // Koordinat X, Y, Z kamera Map 2
+    [Header("Tujuan Player")]
+    [SerializeField] private Transform titikTujuanPlayer;
+
+    [Header("Batas Kamera Map Tujuan")]
+    [SerializeField] private BoxCollider2D batasKameraTujuan;
+
+    [Header("Referensi Kamera")]
+    [SerializeField] private CameraFollow cameraFollow;
 
     [Header("Animasi Layar Gelap")]
-    public CanvasGroup layarHitam;           // Drag objek LayarHitam ke sini
-    public float durasiFade = 0.4f;
+    [SerializeField] private CanvasGroup layarHitam;
+    [SerializeField] private float durasiFade = 0.4f;
 
     private bool sedangTransisi = false;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player") && !sedangTransisi)
+        if (!other.CompareTag("Player") || sedangTransisi)
+            return;
+
+        if (titikTujuanPlayer == null ||
+            batasKameraTujuan == null ||
+            cameraFollow == null ||
+            layarHitam == null)
         {
-            StartCoroutine(ProsesPindahMap(other.transform));
+            Debug.LogError(
+                "Referensi MapTransition belum lengkap!"
+            );
+            return;
         }
+
+        StartCoroutine(
+            ProsesPindahMap(other.transform)
+        );
     }
 
-    IEnumerator ProsesPindahMap(Transform player)
+    private IEnumerator ProsesPindahMap(Transform player)
     {
         sedangTransisi = true;
 
-        // 1. Layar perlahan menghitam (Fade Out)
-        float waktu = 0f;
-        while (waktu < durasiFade)
-        {
-            waktu += Time.deltaTime;
-            layarHitam.alpha = Mathf.Lerp(0f, 1f, waktu / durasiFade);
-            yield return null;
-        }
-        layarHitam.alpha = 1f;
+        // 1. Layar menjadi hitam
+        yield return StartCoroutine(Fade(0f, 1f));
 
-        // 2. Pindahkan posisi robot dan kamera ke Map 2 saat layar gelap
+        // 2. Pindahkan Eco-Bot
         player.position = titikTujuanPlayer.position;
-        Camera.main.transform.position = posisiKameraMap2;
 
+        // 3. Ganti batas kamera ke map tujuan
+        cameraFollow.SetCameraBounds(batasKameraTujuan);
+
+        // 4. Tunggu sebentar sebelum layar kembali terang
         yield return new WaitForSeconds(0.15f);
 
-        // 3. Layar perlahan terang kembali di Map 2 (Fade In)
-        waktu = 0f;
+        // 5. Layar kembali terang
+        yield return StartCoroutine(Fade(1f, 0f));
+
+        sedangTransisi = false;
+    }
+
+    private IEnumerator Fade(float nilaiAwal, float nilaiAkhir)
+    {
+        float waktu = 0f;
+
         while (waktu < durasiFade)
         {
             waktu += Time.deltaTime;
-            layarHitam.alpha = Mathf.Lerp(1f, 0f, waktu / durasiFade);
+
+            layarHitam.alpha = Mathf.Lerp(
+                nilaiAwal,
+                nilaiAkhir,
+                waktu / durasiFade
+            );
+
             yield return null;
         }
-        layarHitam.alpha = 0f;
 
-        sedangTransisi = false;
+        layarHitam.alpha = nilaiAkhir;
     }
 }
