@@ -11,6 +11,11 @@ public class PowerUpItem : MonoBehaviour
 
     private bool hasBeenCollected;
 
+    public void Initialize(PowerUpManager manager)
+    {
+        powerUpManager = manager;
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (hasBeenCollected)
@@ -25,7 +30,7 @@ public class PowerUpItem : MonoBehaviour
         if (powerUpManager == null)
         {
             Debug.LogError(
-                "PowerUpManager belum dihubungkan pada " +
+                "PowerUpManager belum diinisialisasi pada " +
                 gameObject.name
             );
             return;
