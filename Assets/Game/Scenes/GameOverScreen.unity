@@ -815,7 +815,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 715172344}
         m_TargetAssemblyTypeName: GameOverUIController, Assembly-CSharp
-        m_MethodName: TombolRestart
+        m_MethodName: TombolMenuUtama
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

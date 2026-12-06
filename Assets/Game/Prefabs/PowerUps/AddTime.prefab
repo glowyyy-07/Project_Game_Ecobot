@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2722253616209415232}
   - component: {fileID: 3774820647033779058}
   - component: {fileID: 8287321971039138816}
+  - component: {fileID: 1175298560278584784}
   m_Layer: 0
   m_Name: AddTime
   m_TagString: Untagged
@@ -79,8 +80,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -677259669
+  m_SortingLayer: 9
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 0aaa09812b15f0a40b4afc82dfcf09b1, type: 3}
@@ -154,3 +155,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpItem
   powerUpType: 0
   powerUpManager: {fileID: 0}
+--- !u!114 &1175298560278584784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7757351825097881749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eab49e46e72de5e4792259d75641a517, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloatingAnimation
+  aktifMelayang: 1
+  tinggiMelayang: 0.1
+  kecepatanMelayang: 2
+  aktifGoyang: 1
+  sudutGoyang: 6
+  kecepatanGoyang: 2.5
+  aktifDenyut: 1
+  besarDenyut: 0.06
+  kecepatanDenyut: 3
+  acakFase: 1
+  abaikanTimeScale: 0

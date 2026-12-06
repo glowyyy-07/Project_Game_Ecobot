@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
@@ -12,9 +13,11 @@ public class GameOverUIController : MonoBehaviour
     public string namaSceneGameplay = "AntarmukaGame";
     public string namaSceneMenu = "MainMenu";
 
-    void Start()
+    private void Start()
     {
-        string penyebab = PlayerPrefs.GetString("AlasanKalah", "BATERAI HABIS!");
+        string penyebab =
+            PlayerPrefs.GetString("AlasanKalah", "PERMAINAN BERAKHIR!");
+
         int skor = PlayerPrefs.GetInt("SkorTerakhir", 0);
 
         TampilkanDataGameOver(penyebab, skor);
@@ -26,7 +29,7 @@ public class GameOverUIController : MonoBehaviour
             textPenyebabKalah.text = alasan;
 
         if (textSkorAkhir != null)
-            textSkorAkhir.text = "SKOR AKHIR: " + skor.ToString();
+            textSkorAkhir.text = "SKOR AKHIR: " + skor;
     }
 
     public void TombolRestart()

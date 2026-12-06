@@ -37,8 +37,6 @@ public class GameplayHUD : MonoBehaviour
 
     private void Start()
     {
-        SetBattery(100);
-        SetTimer(120);
         SetScore(0);
         SetErrors(0);
         SetExitStatus(false);

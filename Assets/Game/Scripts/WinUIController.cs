@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -10,28 +11,35 @@ public class WinUIController : MonoBehaviour
     public TMP_Text textWaktuTerpakai;
     public TMP_Text textKomposisiSampah;
 
-    [Header("Rating 3 Bintang (TMP atau Image)")]
+    [Header("Rating 3 Bintang")]
     public TMP_Text[] bintangTeks;
-    public Color warnaBintangAktif = new Color32(245, 183, 0, 255);   // #F5B700
-    public Color warnaBintangMati = new Color32(74, 82, 93, 255);     // #4A525D
+    public Color warnaBintangAktif = new Color32(245, 183, 0, 255);
+    public Color warnaBintangMati = new Color32(74, 82, 93, 255);
 
     [Header("Nama Scene Tujuan")]
     public string namaSceneGameplay = "AntarmukaGame";
     public string namaSceneMenu = "MainMenu";
 
-    void Start()
+    private void Start()
     {
-        int skor = PlayerPrefs.GetInt("SkorTerakhir", 500);
-        string waktu = PlayerPrefs.GetString("WaktuTerpakai", "01:30");
+        int skor = PlayerPrefs.GetInt("SkorTerakhir", 0);
+        string waktu = PlayerPrefs.GetString("WaktuTerpakai", "00:00");
+
         int organik = PlayerPrefs.GetInt("SampahOrganik", 0);
         int anorganik = PlayerPrefs.GetInt("SampahAnorganik", 0);
         int b3 = PlayerPrefs.GetInt("SampahB3", 0);
-        int jumlahBintang = PlayerPrefs.GetInt("JumlahBintang", 3);
 
-        TampilkanDataWin(skor, waktu, organik, anorganik, b3, jumlahBintang);
+        int jumlahBintang = PlayerPrefs.GetInt("JumlahBintang", 1);
+
+        TampilkanDataWin(
+            skor, waktu, organik, anorganik, b3, jumlahBintang
+        );
     }
 
-    public void TampilkanDataWin(int skor, string waktu, int organik, int anorganik, int b3, int bintang)
+    public void TampilkanDataWin(
+        int skor, string waktu,
+        int organik, int anorganik, int b3,
+        int bintang)
     {
         if (textSkorAkhir != null)
             textSkorAkhir.text = "SKOR AKHIR: " + skor;
@@ -40,12 +48,21 @@ public class WinUIController : MonoBehaviour
             textWaktuTerpakai.text = "WAKTU: " + waktu;
 
         if (textKomposisiSampah != null)
-            textKomposisiSampah.text = $"ORGANIK: {organik}  |  ANORGANIK: {anorganik}  |  B3: {b3}";
+        {
+            textKomposisiSampah.text =
+                $"ORGANIK: {organik}  |  ANORGANIK: {anorganik}  |  B3: {b3}";
+        }
+
+        if (bintangTeks == null)
+            return;
 
         for (int i = 0; i < bintangTeks.Length; i++)
         {
             if (bintangTeks[i] != null)
-                bintangTeks[i].color = (i < bintang) ? warnaBintangAktif : warnaBintangMati;
+            {
+                bintangTeks[i].color =
+                    (i < bintang) ? warnaBintangAktif : warnaBintangMati;
+            }
         }
     }
 
