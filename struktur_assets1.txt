@@ -1,0 +1,727 @@
+Folder PATH listing for volume New Volume
+Volume serial number is 3869-21FC
+D:\UNSRAT\SEM 5\PENGEMBANGAN GAME\GEM\PROJECT_GAME_ECOBOT\ASSETS
+|   
++---Game
+|   |   
+|   +---Animations
+|   |   |   
+|   |   +---Characters
+|   |   |       AC_EcoBot.controller
+|   |   |       AN_EcoBot_Dash_Down.anim
+|   |   |       AN_EcoBot_Dash_Left.anim
+|   |   |       AN_EcoBot_Dash_Right.anim
+|   |   |       AN_EcoBot_Dash_Top.anim
+|   |   |       AN_EcoBot_Defeat.anim
+|   |   |       AN_EcoBot_Idle_Down.anim
+|   |   |       AN_EcoBot_Idle_Left.anim
+|   |   |       AN_EcoBot_Idle_Right.anim
+|   |   |       AN_EcoBot_Idle_Top.anim
+|   |   |       AN_EcoBot_PickUp.anim
+|   |   |       AN_EcoBot_Victory.anim
+|   |   |       AN_Ecobot_Walk_Down.anim
+|   |   |       AN_EcoBot_Walk_Left.anim
+|   |   |       AN_Ecobot_Walk_Right.anim
+|   |   |       AN_Ecobot_Walk_Top.anim
+|   |   |       Dash_Down-1 1.controller
+|   |   |       Dash_Down-1.controller
+|   |   |       Dash_Left-1.controller
+|   |   |       Dash_Right-1.controller
+|   |   |       Dash_Top-1.controller
+|   |   |       idle_down-1.controller
+|   |   |       Idle_Left-1.controller
+|   |   |       Idle_Right-1.controller
+|   |   |       idle_top-1.controller
+|   |   |       LayarHitam.controller
+|   |   |       Low-1.controller
+|   |   |       PickUP-1.controller
+|   |   |       Victory-1.controller
+|   |   |       Walk_Down-1 1.controller
+|   |   |       Walk_Down-1.controller
+|   |   |       Walk_Left-1.controller
+|   |   |       walk_right-1.controller
+|   |   |       Walk_Top-1.controller
+|   |   |       
+|   |   +---Hazard
+|   |   |   |   
+|   |   |   +---PatrolDrone
+|   |   |   |       AN_BrokenPatrolDrone_Idle.anim
+|   |   |   |       Hazard_PatrolDrone.controller
+|   |   |   |       
+|   |   |   \---SteamVent
+|   |   |           AN_SteamSmoke.anim
+|   |   |           SteamSmoke.controller
+|   |   |           
+|   |   \---_Recovery
+|   |           0.unity
+|   |           
+|   +---Art
+|   |   |   
+|   |   +---Bins
+|   |   |       tempat_sampah_b3.png
+|   |   |       tempat_sampah_nonorganik.png
+|   |   |       tempat_sampah_organik.png
+|   |   |       
+|   |   +---Characters
+|   |   |   |   
+|   |   |   +---Dash_Down
+|   |   |   |       Dash_Down-1.png
+|   |   |   |       Dash_Down-2.png
+|   |   |   |       Dash_Down-3.png
+|   |   |   |       Dash_Down-4.png
+|   |   |   |       
+|   |   |   +---Dash_Left
+|   |   |   |       Dash_Left-1.png
+|   |   |   |       Dash_Left-2.png
+|   |   |   |       Dash_Left-3.png
+|   |   |   |       Dash_Left-4.png
+|   |   |   |       
+|   |   |   +---Dash_Right
+|   |   |   |       Dash_Right-1.png
+|   |   |   |       Dash_Right-2.png
+|   |   |   |       Dash_Right-3.png
+|   |   |   |       Dash_Right-4.png
+|   |   |   |       
+|   |   |   +---Dash_Top
+|   |   |   |       Dash_Top-1.png
+|   |   |   |       Dash_Top-2.png
+|   |   |   |       Dash_Top-3.png
+|   |   |   |       Dash_Top-4.png
+|   |   |   |       
+|   |   |   +---Defeat
+|   |   |   |       Low-1.png
+|   |   |   |       Low-2.png
+|   |   |   |       Low-3.png
+|   |   |   |       Low-4.png
+|   |   |   |       
+|   |   |   +---Idle_Down
+|   |   |   |       idle_down-1.png
+|   |   |   |       idle_down-2.png
+|   |   |   |       idle_down-3.png
+|   |   |   |       
+|   |   |   +---Idle_Left
+|   |   |   |       Idle_Left-1.png
+|   |   |   |       Idle_Left-2.png
+|   |   |   |       Idle_Left-3.png
+|   |   |   |       
+|   |   |   +---Idle_Right
+|   |   |   |       Idle_Right-1.png
+|   |   |   |       Idle_Right-2.png
+|   |   |   |       Idle_Right-3.png
+|   |   |   |       
+|   |   |   +---Idle_Up
+|   |   |   |       idle_top-1.png
+|   |   |   |       idle_top-2.png
+|   |   |   |       idle_top-3.png
+|   |   |   |       
+|   |   |   +---PickUP
+|   |   |   |       PickUP-1.png
+|   |   |   |       PickUP-2.png
+|   |   |   |       PickUP-3.png
+|   |   |   |       PickUP-4.png
+|   |   |   |       PickUP-5.png
+|   |   |   |       
+|   |   |   +---Walk_Down
+|   |   |   |       Walk_Down-1.png
+|   |   |   |       Walk_Down-2.png
+|   |   |   |       Walk_Down-3.png
+|   |   |   |       Walk_Down-4.png
+|   |   |   |       
+|   |   |   +---Walk_Left
+|   |   |   |       Walk_Left-1.png
+|   |   |   |       Walk_Left-2.png
+|   |   |   |       Walk_Left-3.png
+|   |   |   |       Walk_Left-4.png
+|   |   |   |       
+|   |   |   +---Walk_Right
+|   |   |   |       walk_right-1.png
+|   |   |   |       walk_right-2.png
+|   |   |   |       walk_right-3.png
+|   |   |   |       walk_right-4.png
+|   |   |   |       
+|   |   |   +---Walk_Up
+|   |   |   |       Walk_Top-1.png
+|   |   |   |       Walk_Top-2.png
+|   |   |   |       Walk_Top-3.png
+|   |   |   |       Walk_Top-4.png
+|   |   |   |       
+|   |   |   \---Win
+|   |   |           Victory-1.png
+|   |   |           Victory-2.png
+|   |   |           Victory-3.png
+|   |   |           Victory-4.png
+|   |   |           
+|   |   +---Environment
+|   |   |   |   Box.png
+|   |   |   |   Dinding 10.png
+|   |   |   |   Dinding 10_0.asset
+|   |   |   |   Keruuct.png
+|   |   |   |   Kotak.png
+|   |   |   |   Lantai 1.png
+|   |   |   |   Lantai 1_0.asset
+|   |   |   |   Lantai 1_1.asset
+|   |   |   |   Palang.png
+|   |   |   |   Pintu lock.png
+|   |   |   |   Pintu_Unlocked.png
+|   |   |   |   PlayerTest.unity
+|   |   |   |   Pot (1).png
+|   |   |   |   Pot3.png
+|   |   |   |   Pot_2.png
+|   |   |   |   Rak.png
+|   |   |   |   Screenshot 2026-11-26 233854.png
+|   |   |   |   Tong (1).png
+|   |   |   |   Tong3.png
+|   |   |   |   TTong2.png
+|   |   |   |   
+|   |   |   +---MAPS2
+|   |   |   |       MAPS-1.png.png
+|   |   |   |       MAPS-10.png.png
+|   |   |   |       MAPS-3.png.png
+|   |   |   |       MAPS-5.png.png
+|   |   |   |       MAPS-6.png.png
+|   |   |   |       MAPS-7.png.png
+|   |   |   |       MAPS-8.png.png
+|   |   |   |       MAPS-9.png.png
+|   |   |   |       Tilemap00.png
+|   |   |   |       Tilemap01.png
+|   |   |   |       Tilemap02.png
+|   |   |   |       Tilemap03.png
+|   |   |   |       Tilemap10.png
+|   |   |   |       Tilemap11.png
+|   |   |   |       Tilemap12.png
+|   |   |   |       Tilemap13.png
+|   |   |   |       Tilemap14.png
+|   |   |   |       Tilemap15.png
+|   |   |   |       Tilemap16.png
+|   |   |   |       Tilemap17.png
+|   |   |   |       Tilemap18.png
+|   |   |   |       Tilemap19.png
+|   |   |   |       Tilemap20.png
+|   |   |   |       Tilemap21.png
+|   |   |   |       Tilemap22.png
+|   |   |   |       Tilemap23.png
+|   |   |   |       Tilemap24.png
+|   |   |   |       Tilemap25.png
+|   |   |   |       Tilemap26.png
+|   |   |   |       Tilemap27.png
+|   |   |   |       Tilemap28.png
+|   |   |   |       Tilemap29.png
+|   |   |   |       Tilemap30.png
+|   |   |   |       Tilemap31.png
+|   |   |   |       
+|   |   |   \---Materials
+|   |   |           Kotak.mat
+|   |   |           Pot (1).mat
+|   |   |           
+|   |   +---Hazards
+|   |   |       oil_spil.png
+|   |   |       patrol_drone1.png
+|   |   |       patrol_drone2.png
+|   |   |       steam_smoke.png
+|   |   |       steam_vent.png
+|   |   |       
+|   |   +---PowerUps
+|   |   |       IconTimer.png
+|   |   |       powerup_perbesar_area_hisap.png
+|   |   |       powerup_percepat_gerakan.png
+|   |   |       
+|   |   +---Trash
+|   |   |   |   
+|   |   |   +---B3
+|   |   |   |       Baterai.png
+|   |   |   |       Bom.png
+|   |   |   |       Enzim.png
+|   |   |   |       Gasoline.png
+|   |   |   |       Racun.png
+|   |   |   |       Suntik.png
+|   |   |   |       
+|   |   |   +---NonOrganik
+|   |   |   |       Botol_bekas.png
+|   |   |   |       Botol_Kaca.png
+|   |   |   |       Kaleng.png
+|   |   |   |       Koran.png
+|   |   |   |       Sterofoam.png
+|   |   |   |       Tin.png
+|   |   |   |       
+|   |   |   \---Organik
+|   |   |           Apel.png
+|   |   |           Ayam.png
+|   |   |           Ikan.png
+|   |   |           Kelapa.png
+|   |   |           Pisang.png
+|   |   |           Sayur.png
+|   |   |           
+|   |   \---UI
+|   |           BG_MainMenu.png
+|   |           Panel_Settings.png
+|   |           
+|   +---Audio
+|   |   |   
+|   |   +---AudioMixer
+|   |   |       AM_EcoBot.mixer
+|   |   |       
+|   |   +---Music
+|   |   |       BGM_Gameplay.ogg
+|   |   |       BGM_MainMenu.ogg
+|   |   |       
+|   |   \---SFX
+|   |       |   
+|   |       +---Game
+|   |       |       SFX_Countdown.ogg
+|   |       |       SFX_GameOver.ogg
+|   |       |       SFX_LevelComplete.ogg
+|   |       |       
+|   |       +---Hazards
+|   |       |       SFX_Drone_Alert.ogg
+|   |       |       SFX_Drone_Engine.ogg
+|   |       |       SFX_SteamVent_Hiss.ogg
+|   |       |       
+|   |       +---Player
+|   |       |       SFX_Player_Hit.ogg
+|   |       |       SFX_Player_Move.ogg
+|   |       |       SFX_Player_Pickup.ogg
+|   |       |       
+|   |       +---Trash
+|   |       |       SFX_Bin_Deposit.ogg
+|   |       |       SFX_Trash_Pickup.ogg
+|   |       |       SFX_Trash_SortCorrect.ogg
+|   |       |       SFX_Trash_SortWrong.ogg
+|   |       |       
+|   |       \---UI
+|   |               SFX_UI_Back.ogg
+|   |               SFX_UI_Click.ogg
+|   |               SFX_UI_Confirm.ogg
+|   |               SFX_UI_Error.ogg
+|   |               SFX_UI_Open.ogg
+|   |               
+|   +---Fonts
+|   |   |   pixelart.ttf
+|   |   |   PixelArt_TMP.asset
+|   |   |   upheavtt SDF.asset
+|   |   |   upheavtt.ttf
+|   |   |   upheavtt_TMP.asset
+|   |   |   
+|   |   +---Pixelify_Sans
+|   |   |       PixelifySans-VariableFont_wght SDF.asset
+|   |   |       
+|   |   \---Press_Start_2P
+|   |           OFL.txt
+|   |           PressStart2P-Regular SDF.asset
+|   |           PressStart2P-Regular.ttf
+|   |           
+|   +---Materials
+|   +---Prefabs
+|   |   |   Pause.prefab
+|   |   |   
+|   |   +---Bin
+|   |   |       Bin_B3.prefab
+|   |   |       Bin_NonOrganic.prefab
+|   |   |       Bin_Organic.prefab
+|   |   |       
+|   |   +---Hazard
+|   |   |       Hazard_OilSpill.prefab
+|   |   |       Hazard_PatrolDrone.prefab
+|   |   |       Hazard_SteamVent.prefab
+|   |   |       PatrolPath_Drone_01.prefab
+|   |   |       
+|   |   +---PowerUps
+|   |   |       AddTime.prefab
+|   |   |       MagnetBoost.prefab
+|   |   |       SpeedBoost.prefab
+|   |   |       
+|   |   \---Trash
+|   |       |   
+|   |       +---B3
+|   |       |       Trash_Baterai.prefab
+|   |       |       Trash_Bom.prefab
+|   |       |       Trash_Enzim.prefab
+|   |       |       Trash_Gasoline.prefab
+|   |       |       Trash_Racun.prefab
+|   |       |       Trash_Suntik.prefab
+|   |       |       
+|   |       +---NonOrganik
+|   |       |       Trash_Botol_bekas.prefab
+|   |       |       Trash_Botol_Kaca.prefab
+|   |       |       Trash_Kaleng.prefab
+|   |       |       Trash_Koran.prefab
+|   |       |       Trash_Sterofoam.prefab
+|   |       |       Trash_TIn.prefab
+|   |       |       
+|   |       \---Organik
+|   |               Trash_Apel.prefab
+|   |               Trash_Ayam.prefab
+|   |               Trash_Ikan.prefab
+|   |               Trash_Kelapa.prefab
+|   |               Trash_Pisang.prefab
+|   |               Trash_Sayur.prefab
+|   |               
+|   +---Scenes
+|   |       AntarmukaGame.unity
+|   |       GameOverScreen.unity
+|   |       MainMenu.unity
+|   |       MAPS.unity
+|   |       PauseScreen.unity
+|   |       percobaan.unity
+|   |       SampleScene.unity
+|   |       WinScreen.unity
+|   |       
+|   +---Scripts
+|   |   |   CameraFollow.cs
+|   |   |   ClickDebugger.cs
+|   |   |   ExitDoor.cs
+|   |   |   FloatingAnimation.cs
+|   |   |   GameOverUIController.cs
+|   |   |   GameUIManager.cs
+|   |   |   InventoryManager.cs
+|   |   |   MainMenuController.cs
+|   |   |   MapTransition.cs
+|   |   |   OilSpillHazard.cs
+|   |   |   PauseUIController.cs
+|   |   |   PowerUpSpawner.cs
+|   |   |   SettingsController.cs
+|   |   |   SteamVentHazard.cs
+|   |   |   TrashBin.cs
+|   |   |   TrashItem.cs
+|   |   |   TrashPickupController.cs
+|   |   |   WasteIndicatorUI.cs
+|   |   |   WinUIController.cs
+|   |   |   
+|   |   +---Ecobot
+|   |   |       EcoBotController.cs
+|   |   |       EcoBotGameManager.cs
+|   |   |       
+|   |   +---Environtment
+|   |   +---Hazard
+|   |   |       BrokenPatrolDroneController.cs
+|   |   |       BrokenPatrolDroneHazard.cs
+|   |   |       
+|   |   +---PowerUp
+|   |   |       MagnetBoostController.cs
+|   |   |       PowerUpItem.cs
+|   |   |       PowerUpManager.cs
+|   |   |       PowerUpType.cs
+|   |   |       PowerUpUIManager.cs
+|   |   |       
+|   |   +---Spawning
+|   |   |       TrashSpawner.cs
+|   |   |       
+|   |   \---UI
+|   |           DashButtonUi.cs
+|   |           ExitGateController.cs
+|   |           GameplayHUD.cs
+|   |           VirtualJoystick.cs
+|   |           
+|   +---Settings
+|   |   |   DefaultVolumeProfile.asset
+|   |   |   Ecobot_2D_Renderer.asset
+|   |   |   InputSystem_Actions.inputactions
+|   |   |   Lit2DSceneTemplate.scenetemplate
+|   |   |   Renderer2D.asset
+|   |   |   UniversalRenderPipelineGlobalSettings.asset
+|   |   |   UniversalRP.asset
+|   |   |   
+|   |   +---Build Profiles
+|   |   |       Android™.asset
+|   |   |       
+|   |   \---Scenes
+|   |           URP2DSceneTemplate.unity
+|   |           
+|   +---Sprites
+|   |   |   
+|   |   \---Settings
+|   |           Slider_Background.png
+|   |           Slider_Fill.png
+|   |           Slider_Handle.png
+|   |           
+|   +---Tilemaps
+|   |       Ecobot.prefab
+|   |       EcoBot_MapPalette.prefab
+|   |       MAPS-1.png.asset
+|   |       MAPS-10.png.asset
+|   |       MAPS-3.png.asset
+|   |       MAPS-5.png.asset
+|   |       MAPS-6.png.asset
+|   |       MAPS-7.png.asset
+|   |       MAPS-8.png.asset
+|   |       MAPS-9.png.asset
+|   |       Tilemap00.asset
+|   |       Tilemap01.asset
+|   |       Tilemap02.asset
+|   |       Tilemap03.asset
+|   |       Tilemap04.asset
+|   |       Tilemap05.asset
+|   |       Tilemap06.asset
+|   |       Tilemap07.asset
+|   |       Tilemap08.asset
+|   |       Tilemap09.asset
+|   |       Tilemap10.asset
+|   |       Tilemap11.asset
+|   |       Tilemap12.asset
+|   |       Tilemap13.asset
+|   |       Tilemap14.asset
+|   |       Tilemap15.asset
+|   |       Tilemap16.asset
+|   |       Tilemap17.asset
+|   |       Tilemap18.asset
+|   |       Tilemap19.asset
+|   |       Tilemap20.asset
+|   |       Tilemap21.asset
+|   |       Tilemap22.asset
+|   |       Tilemap23.asset
+|   |       Tilemap24.asset
+|   |       Tilemap25.asset
+|   |       Tilemap26.asset
+|   |       Tilemap27.asset
+|   |       Tilemap28.asset
+|   |       Tilemap29.asset
+|   |       Tilemap30.asset
+|   |       Tilemap31.asset
+|   |       
+|   \---UI
+|           BG.png
+|           Bg_PowerUP.png
+|           dash_button-1.png
+|           dash_icon-2.png
+|           Error.png
+|           Error_Empty-1.png.png
+|           FillBattery.png
+|           FrameBattery.png
+|           IconBattery.png
+|           IconSkor.png
+|           IconSkorAbu-Abu.png
+|           IconTimer.png
+|           IndikatorKesalahan.png
+|           IndikatorTongB3.png
+|           IndikatorTongNon-Organik.png
+|           IndikatorTongOrganik.png
+|           Indikator_On.png
+|           Joystick_bg.png
+|           JOystick_Handle.png
+|           Pause.png
+|           PowerUP_Area.png
+|           PowerUP_Run.png
+|           PowerUP_Time.png
+|           SlotInventaris 1.png
+|           TargetSkor.png
+|           
++---Palettes
++---TextMesh Pro
+|   |   
+|   +---Examples & Extras
+|   |   |   
+|   |   +---Fonts
+|   |   |       Anton OFL.txt
+|   |   |       Anton.ttf
+|   |   |       Bangers - OFL.txt
+|   |   |       Bangers.ttf
+|   |   |       Electronic Highway Sign.TTF
+|   |   |       Oswald-Bold - OFL.txt
+|   |   |       Oswald-Bold.ttf
+|   |   |       Roboto-Bold - AFL.txt
+|   |   |       Roboto-Bold - License.txt
+|   |   |       Roboto-Bold.ttf
+|   |   |       Unity - OFL.txt
+|   |   |       Unity.ttf
+|   |   |       
+|   |   +---Materials
+|   |   |       Crate - Surface Shader Scene.mat
+|   |   |       Crate - URP.mat
+|   |   |       Ground - Logo Scene.mat
+|   |   |       Ground - Surface Shader Scene.mat
+|   |   |       Ground - URP.mat
+|   |   |       Small Crate_diffuse.mat
+|   |   |       
+|   |   +---Prefabs
+|   |   |       Text Popup.prefab
+|   |   |       TextMeshPro - Prefab 1.prefab
+|   |   |       TextMeshPro - Prefab 2.prefab
+|   |   |       
+|   |   +---Resources
+|   |   |   |   
+|   |   |   +---Color Gradient Presets
+|   |   |   |       Blue to Purple - Vertical.asset
+|   |   |   |       Dark to Light Green - Vertical.asset
+|   |   |   |       Light to Dark Green - Vertical.asset
+|   |   |   |       Yellow to Orange - Vertical.asset
+|   |   |   |       
+|   |   |   +---Fonts & Materials
+|   |   |   |       Anton SDF - Drop Shadow.mat
+|   |   |   |       Anton SDF - Outline.mat
+|   |   |   |       Anton SDF - Sunny Days.mat
+|   |   |   |       Anton SDF.asset
+|   |   |   |       Bangers SDF - Drop Shadow - 2 Pass.mat
+|   |   |   |       Bangers SDF - Drop Shadow.mat
+|   |   |   |       Bangers SDF - Outline.mat
+|   |   |   |       Bangers SDF Glow.mat
+|   |   |   |       Bangers SDF Logo - URP.mat
+|   |   |   |       Bangers SDF Logo.mat
+|   |   |   |       Bangers SDF.asset
+|   |   |   |       Electronic Highway Sign SDF.asset
+|   |   |   |       LiberationSans SDF - Metalic Green.mat
+|   |   |   |       LiberationSans SDF - Overlay.mat
+|   |   |   |       LiberationSans SDF - Soft Mask.mat
+|   |   |   |       Oswald Bold SDF.asset
+|   |   |   |       Roboto-Bold SDF - Drop Shadow.mat
+|   |   |   |       Roboto-Bold SDF - HDRP Unlit.mat
+|   |   |   |       Roboto-Bold SDF - Surface.mat
+|   |   |   |       Roboto-Bold SDF - URP.mat
+|   |   |   |       Roboto-Bold SDF.asset
+|   |   |   |       Unity SDF - HDRP LIT - Bloom.mat
+|   |   |   |       Unity SDF - HDRP LIT - Outline.mat
+|   |   |   |       Unity SDF.asset
+|   |   |   |       
+|   |   |   \---Sprite Assets
+|   |   |           Default Sprite Asset.asset
+|   |   |           DropCap Numbers.asset
+|   |   |           
+|   |   +---Scenes
+|   |   |   |   01-  Single Line TextMesh Pro.unity
+|   |   |   |   02 - Multi-line TextMesh Pro.unity
+|   |   |   |   03 - Line Justification.unity
+|   |   |   |   04 - Word Wrapping.unity
+|   |   |   |   05 - Style Tags.unity
+|   |   |   |   06 - Extra Rich Text Examples.unity
+|   |   |   |   07 - Superscript & Subscript Example.unity
+|   |   |   |   08 - Improved Text Alignment.unity
+|   |   |   |   09 - Margin Tag Example.unity
+|   |   |   |   10 - Bullets & Numbered List Example.unity
+|   |   |   |   11 - The Style Tag.unity
+|   |   |   |   12 - Link Example.unity
+|   |   |   |   12a - Text Interactions.unity
+|   |   |   |   13 - Soft Hyphenation.unity
+|   |   |   |   14 - Multi Font & Sprites.unity
+|   |   |   |   15 - Inline Graphics & Sprites.unity
+|   |   |   |   16 - Linked text overflow mode example.unity
+|   |   |   |   17 - Old Computer Terminal.unity
+|   |   |   |   18 - ScrollRect & Masking & Layout.unity
+|   |   |   |   19 - Masking Texture & Soft Mask.unity
+|   |   |   |   20 - Input Field with Scrollbar.unity
+|   |   |   |   21 - Script Example.unity
+|   |   |   |   22 - Basic Scripting Example.unity
+|   |   |   |   23 - Animating Vertex Attributes.unity
+|   |   |   |   24 - Surface Shader Example URP.unity
+|   |   |   |   24 - Surface Shader Example.unity
+|   |   |   |   25 - Sunny Days Example.unity
+|   |   |   |   26 - Dropdown Placeholder Example.unity
+|   |   |   |   27 - Double Pass Shader Example.unity
+|   |   |   |   28 - HDRP Shader Example.unity
+|   |   |   |   Benchmark (Floating Text).unity
+|   |   |   |   
+|   |   |   \---28 - HDRP Shader Example
+|   |   |           Sky and Fog Volume Profile.asset
+|   |   |           
+|   |   +---Scripts
+|   |   |       Benchmark01.cs
+|   |   |       Benchmark01_UGUI.cs
+|   |   |       Benchmark02.cs
+|   |   |       Benchmark03.cs
+|   |   |       Benchmark04.cs
+|   |   |       CameraController.cs
+|   |   |       ChatController.cs
+|   |   |       DropdownSample.cs
+|   |   |       EnvMapAnimator.cs
+|   |   |       ObjectSpin.cs
+|   |   |       ShaderPropAnimator.cs
+|   |   |       SimpleScript.cs
+|   |   |       SkewTextExample.cs
+|   |   |       TeleType.cs
+|   |   |       TextConsoleSimulator.cs
+|   |   |       TextMeshProFloatingText.cs
+|   |   |       TextMeshSpawner.cs
+|   |   |       TMPro_InstructionOverlay.cs
+|   |   |       TMP_DigitValidator.cs
+|   |   |       TMP_ExampleScript_01.cs
+|   |   |       TMP_FrameRateCounter.cs
+|   |   |       TMP_PhoneNumberValidator.cs
+|   |   |       TMP_TextEventCheck.cs
+|   |   |       TMP_TextEventHandler.cs
+|   |   |       TMP_TextInfoDebugTool.cs
+|   |   |       TMP_TextSelector_A.cs
+|   |   |       TMP_TextSelector_B.cs
+|   |   |       TMP_UiFrameRateCounter.cs
+|   |   |       VertexColorCycler.cs
+|   |   |       VertexJitter.cs
+|   |   |       VertexShakeA.cs
+|   |   |       VertexShakeB.cs
+|   |   |       VertexZoom.cs
+|   |   |       WarpTextExample.cs
+|   |   |       
+|   |   +---Sprites
+|   |   |       Default Sprites.png
+|   |   |       DropCap Numbers.psd
+|   |   |       
+|   |   \---Textures
+|   |           Brushed Metal 3.jpg
+|   |           Floor Cement.jpg
+|   |           Floor Tiles 1 - diffuse.jpg
+|   |           Fruit Jelly (B&W).jpg
+|   |           Gradient Diagonal (Color).jpg
+|   |           Gradient Horizontal (Color).jpg
+|   |           Gradient Vertical (Color).jpg
+|   |           Mask Zig-n-Zag.psd
+|   |           Small Crate_diffuse.jpg
+|   |           Small Crate_normal.jpg
+|   |           Sunny Days - Seamless.jpg
+|   |           Text Overflow - Linked Text Image 1.png
+|   |           Text Overflow - Linked Text UI Screenshot.png
+|   |           Wipe Pattern - Circle.psd
+|   |           Wipe Pattern - Diagonal.psd
+|   |           Wipe Pattern - Radial Double.psd
+|   |           Wipe Pattern - Radial Quad.psd
+|   |           
+|   +---Fonts
+|   |       LiberationSans - OFL.txt
+|   |       LiberationSans.ttf
+|   |       
+|   +---Resources
+|   |   |   LineBreaking Following Characters.txt
+|   |   |   LineBreaking Leading Characters.txt
+|   |   |   TMP Settings.asset
+|   |   |   
+|   |   +---Fonts & Materials
+|   |   |       LiberationSans SDF - Drop Shadow.mat
+|   |   |       LiberationSans SDF - Fallback.asset
+|   |   |       LiberationSans SDF - Outline.mat
+|   |   |       LiberationSans SDF.asset
+|   |   |       pixelart.ttf
+|   |   |       
+|   |   \---Style Sheets
+|   |           Default Style Sheet.asset
+|   |           
+|   \---Shaders
+|           SDFFunctions.hlsl
+|           TMPro.cginc
+|           TMPro_Mobile.cginc
+|           TMPro_Properties.cginc
+|           TMPro_Surface.cginc
+|           TMP_Bitmap-Custom-Atlas.shader
+|           TMP_Bitmap-Mobile.shader
+|           TMP_Bitmap.shader
+|           TMP_SDF Overlay.shader
+|           TMP_SDF SpaceWarp.shader
+|           TMP_SDF SSD SpaceWarp.shader
+|           TMP_SDF SSD.shader
+|           TMP_SDF-HDRP LIT.shadergraph
+|           TMP_SDF-HDRP UNLIT.shadergraph
+|           TMP_SDF-Mobile Masking.shader
+|           TMP_SDF-Mobile Overlay.shader
+|           TMP_SDF-Mobile SpaceWarp.shader
+|           TMP_SDF-Mobile SSD SpaceWarp.shader
+|           TMP_SDF-Mobile SSD.shader
+|           TMP_SDF-Mobile-2-Pass.shader
+|           TMP_SDF-Mobile.shader
+|           TMP_SDF-Surface-Mobile.shader
+|           TMP_SDF-Surface.shader
+|           TMP_SDF-URP Lit.shadergraph
+|           TMP_SDF-URP Unlit.shadergraph
+|           TMP_SDF.shader
+|           TMP_Sprite.shader
+|           
+\---Welcome
+        2d-template.png
+        NewWelcomePage.asset
+        TutorialProjectSettings.asset
+        Unity.2D.Welcome.asmdef
+        Welcome2DScript.asset
+        Welcome2DScript.cs
+        
