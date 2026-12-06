@@ -1,101 +1,88 @@
-
 using UnityEngine;
 
-[RequireComponent(typeof(Camera))]
 public class CameraFollow : MonoBehaviour
 {
-    [Header("Target Kamera")]
+    [Header("Target")]
     [SerializeField] private Transform target;
 
-    [Header("Pengaturan Kamera")]
-    [SerializeField] private Vector3 offset = new Vector3(0f, 0f, -10f);
+    [Header("Camera Settings")]
+    [SerializeField] private Vector3 offset =
+        new Vector3(0f, 0f, -10f);
+
     [SerializeField] private float smoothSpeed = 5f;
 
-    [Header("Batas Kamera")]
-    [SerializeField] private BoxCollider2D cameraBounds;
+    [Header("Batas Awal (opsional)")]
+    [SerializeField] private BoxCollider2D batasAwal;
 
     private Camera cam;
+    private bool useBounds;
+    private Vector2 minBounds;
+    private Vector2 maxBounds;
 
     private void Awake()
     {
         cam = GetComponent<Camera>();
+
+        if (batasAwal != null)
+            SetCameraBounds(batasAwal);
+    }
+
+    // Dipanggil MapTransition dengan BoxCollider2D.
+    public void SetCameraBounds(Collider2D area)
+    {
+        if (area == null)
+        {
+            ClearCameraBounds();
+            return;
+        }
+
+        SetCameraBounds(area.bounds.min, area.bounds.max);
+    }
+
+    public void SetCameraBounds(Vector2 min, Vector2 max)
+    {
+        minBounds = min;
+        maxBounds = max;
+        useBounds = true;
+    }
+
+    public void ClearCameraBounds()
+    {
+        useBounds = false;
     }
 
     private void LateUpdate()
     {
-        if (target == null || cameraBounds == null)
+        if (target == null)
             return;
 
-        Vector3 desiredPosition = target.position + offset;
+        Vector3 targetPosition = target.position + offset;
 
-        Vector3 clampedPosition = ClampCameraPosition(
-            desiredPosition
-        );
+        if (useBounds && cam != null && cam.orthographic)
+        {
+            float halfHeight = cam.orthographicSize;
+            float halfWidth = halfHeight * cam.aspect;
+
+            targetPosition.x = ClampAxis(
+                targetPosition.x, minBounds.x, maxBounds.x, halfWidth);
+
+            targetPosition.y = ClampAxis(
+                targetPosition.y, minBounds.y, maxBounds.y, halfHeight);
+        }
 
         transform.position = Vector3.Lerp(
             transform.position,
-            clampedPosition,
+            targetPosition,
             smoothSpeed * Time.deltaTime
         );
     }
 
-    private Vector3 ClampCameraPosition(Vector3 position)
+    private float ClampAxis(float value, float min, float max, float halfView)
     {
-        Bounds bounds = cameraBounds.bounds;
+        // Kalau area lebih kecil dari layar, kamera dipusatkan.
+        if (max - min <= halfView * 2f)
+            return (min + max) * 0.5f;
 
-        float halfHeight = cam.orthographicSize;
-        float halfWidth = halfHeight * cam.aspect;
-
-        float minX = bounds.min.x + halfWidth;
-        float maxX = bounds.max.x - halfWidth;
-
-        float minY = bounds.min.y + halfHeight;
-        float maxY = bounds.max.y - halfHeight;
-
-        // Jika map lebih kecil daripada area pandang kamera,
-        // kamera ditempatkan di tengah map pada sumbu tersebut.
-        if (minX > maxX)
-        {
-            position.x = bounds.center.x;
-        }
-        else
-        {
-            position.x = Mathf.Clamp(position.x, minX, maxX);
-        }
-
-        if (minY > maxY)
-        {
-            position.y = bounds.center.y;
-        }
-        else
-        {
-            position.y = Mathf.Clamp(position.y, minY, maxY);
-        }
-
-        return position;
-    }
-
-    public void SetCameraBounds(BoxCollider2D newBounds)
-    {
-        if (newBounds == null)
-        {
-            Debug.LogError("Camera Bounds belum dihubungkan!");
-            return;
-        }
-
-        cameraBounds = newBounds;
-
-        // Langsung tempatkan kamera di posisi yang benar
-        // setelah batas map berubah.
-        if (target != null)
-        {
-            Vector3 desiredPosition = target.position + offset;
-            transform.position = ClampCameraPosition(desiredPosition);
-        }
-    }
-
-    public void SetTarget(Transform newTarget)
-    {
-        target = newTarget;
+        return Mathf.Clamp(value, min + halfView, max - halfView);
     }
 }

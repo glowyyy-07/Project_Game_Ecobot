@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6424151951128873186}
   - component: {fileID: 7794154113424491032}
   - component: {fileID: 1690889177240377579}
+  - component: {fileID: 8014298020767397635}
   m_Layer: 0
   m_Name: MagnetBoost
   m_TagString: Untagged
@@ -154,3 +155,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpItem
   powerUpType: 2
   powerUpManager: {fileID: 0}
+--- !u!114 &8014298020767397635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6012567327692854371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eab49e46e72de5e4792259d75641a517, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloatingAnimation
+  aktifMelayang: 1
+  tinggiMelayang: 0.1
+  kecepatanMelayang: 2
+  aktifGoyang: 1
+  sudutGoyang: 6
+  kecepatanGoyang: 2.5
+  aktifDenyut: 1
+  besarDenyut: 0.06
+  kecepatanDenyut: 3
+  acakFase: 1
+  abaikanTimeScale: 0

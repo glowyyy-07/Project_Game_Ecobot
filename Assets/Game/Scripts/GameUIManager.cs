@@ -20,6 +20,9 @@ public class GameUIManager : MonoBehaviour
     [Header("Timer UI")]
     [SerializeField] private TMP_Text timerText;
 
+    [Header("Notification UI")]
+    [SerializeField] private GameObject notificationExitUnlocked;
+
     public void UpdateScore(int score)
     {
         if (scoreText == null)
@@ -70,4 +73,21 @@ public class GameUIManager : MonoBehaviour
                 seconds.ToString("00");
         }
     }
+
+    public void ShowExitUnlockedNotification()
+    {
+        if (notificationExitUnlocked == null)
+            return;
+
+        notificationExitUnlocked.SetActive(true);
+        CancelInvoke(nameof(HideExitUnlockedNotification));
+        Invoke(nameof(HideExitUnlockedNotification), 3f);
+    }
+
+    private void HideExitUnlockedNotification()
+    {
+        if (notificationExitUnlocked != null)
+            notificationExitUnlocked.SetActive(false);
+    }
+
 }
