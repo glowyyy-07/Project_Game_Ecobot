@@ -32,9 +32,6 @@ public class EcoBotGameManager : MonoBehaviour
     [SerializeField] private EcoBotController playerController;
     [SerializeField] private Animator playerAnimator;
 
-    [Header("Testing")]
-    [SerializeField] private bool enableTesting = true;
-
     private bool hasShownExitNotification;
     private bool isGameOver;
     private bool hasWon;
@@ -72,8 +69,6 @@ public class EcoBotGameManager : MonoBehaviour
 
     private void Update()
     {
-        UpdateTesting();
-
         if (isGameOver || hasWon)
             return;
 
@@ -392,33 +387,4 @@ public class EcoBotGameManager : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene(sceneName);
     }
-
-    private void UpdateTesting()
-{
-    if (!enableTesting)
-        return;
-
-    if (Input.GetKeyDown(KeyCode.Alpha1))
-    {
-        score = targetScore;
-        UpdateAllUI();
-        CheckWinCondition();
-
-        Debug.Log("TEST: Skor target tercapai.");
-    }
-
-    if (Input.GetKeyDown(KeyCode.Alpha2))
-    {
-        WinGame();
-
-        Debug.Log("TEST: Memicu kondisi menang.");
-    }
-
-    if (Input.GetKeyDown(KeyCode.Alpha3))
-    {
-        GameOver("TEST GAME OVER!");
-
-        Debug.Log("TEST: Memicu kondisi kalah.");
-    }
-}
 }
