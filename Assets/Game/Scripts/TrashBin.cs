@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 
@@ -13,8 +12,19 @@ public class TrashBin : MonoBehaviour
     [Header("Deposit Settings")]
     [SerializeField] private float secondItemDelay = 2f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip correctDepositClip;
+    [SerializeField] private AudioClip wrongDepositClip;
+
     private Coroutine depositRoutine;
     private InventoryManager currentInventory;
+
+    private void Awake()
+    {
+        if (sfxSource == null)
+            sfxSource = GetComponent<AudioSource>();
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -89,6 +99,10 @@ public class TrashBin : MonoBehaviour
             if (!success)
                 return;
 
+            // Putar SFX setor benar
+            if (sfxSource != null && correctDepositClip != null)
+                sfxSource.PlayOneShot(correctDepositClip);
+
             Debug.Log(
                 "Berhasil menyetorkan " + item.Category
             );
@@ -111,6 +125,10 @@ public class TrashBin : MonoBehaviour
         }
         else
         {
+            // Putar SFX salah pilah
+            if (sfxSource != null && wrongDepositClip != null)
+                sfxSource.PlayOneShot(wrongDepositClip);
+
             Debug.Log(
                 "Sampah " + item.Category +
                 " tidak sesuai dengan " + acceptedCategory

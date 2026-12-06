@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class TrashPickupController : MonoBehaviour
@@ -6,6 +5,10 @@ public class TrashPickupController : MonoBehaviour
     [Header("References")]
     [SerializeField] private InventoryManager inventory;
     [SerializeField] private Animator animator;
+
+    [Header("Audio")]
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip pickupClip;
 
     private static readonly int PickUp =
         Animator.StringToHash("PickUp");
@@ -17,6 +20,9 @@ public class TrashPickupController : MonoBehaviour
 
         if (animator == null)
             animator = GetComponent<Animator>();
+
+        if (sfxSource == null)
+            sfxSource = GetComponent<AudioSource>();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -44,6 +50,9 @@ public class TrashPickupController : MonoBehaviour
         {
             if (animator != null)
                 animator.SetTrigger(PickUp);
+
+            if (sfxSource != null && pickupClip != null)
+                sfxSource.PlayOneShot(pickupClip);
 
             Debug.Log("Animasi pickup dipanggil.");
         }

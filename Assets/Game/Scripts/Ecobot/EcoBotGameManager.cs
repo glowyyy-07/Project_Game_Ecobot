@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -32,10 +31,21 @@ public class EcoBotGameManager : MonoBehaviour
     [SerializeField] private EcoBotController playerController;
     [SerializeField] private Animator playerAnimator;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip levelCompleteClip;
+    [SerializeField] private AudioClip gameOverClip;
+    [SerializeField] private AudioClip countdownClip;
+    [SerializeField] private int countdownStartSecond = 3;
+
+    [Header("Testing")]
+    [SerializeField] private bool enableTesting = true;
+
     private bool hasShownExitNotification;
     private bool isGameOver;
     private bool hasWon;
     private bool isChangingScene;
+    private bool hasPlayedCountdown;
 
     private float remainingTime;
     private float elapsedTime;
@@ -56,6 +66,12 @@ public class EcoBotGameManager : MonoBehaviour
     public float ElapsedTime => elapsedTime;
     public int FinalRating => finalRating;
 
+    private void Awake()
+    {
+        if (sfxSource == null)
+            sfxSource = GetComponent<AudioSource>();
+    }
+
     private void Start()
     {
         Time.timeScale = 1f;
@@ -69,6 +85,8 @@ public class EcoBotGameManager : MonoBehaviour
 
     private void Update()
     {
+        UpdateTesting();
+
         if (isGameOver || hasWon)
             return;
 
@@ -116,7 +134,17 @@ public class EcoBotGameManager : MonoBehaviour
         int currentSecond = Mathf.CeilToInt(remainingTime);
 
         if (currentSecond != lastDisplayedSecond)
+        {
             UpdateTimerUI();
+
+            if (!hasPlayedCountdown && currentSecond <= countdownStartSecond && currentSecond > 0)
+            {
+                hasPlayedCountdown = true;
+
+                if (sfxSource != null && countdownClip != null)
+                    sfxSource.PlayOneShot(countdownClip);
+            }
+        }
 
         if (remainingTime <= 0f)
             GameOver("WAKTU HABIS!");
@@ -268,6 +296,10 @@ public class EcoBotGameManager : MonoBehaviour
             return;
 
         remainingTime += amount;
+
+        if (remainingTime > countdownStartSecond)
+            hasPlayedCountdown = false;
+
         UpdateTimerUI();
 
         Debug.Log(
@@ -331,6 +363,9 @@ public class EcoBotGameManager : MonoBehaviour
         isGameOver = true;
         isChangingScene = true;
 
+        if (sfxSource != null && gameOverClip != null)
+            sfxSource.PlayOneShot(gameOverClip);
+
         PlayerPrefs.SetString("AlasanKalah", reason);
         PlayerPrefs.SetInt("SkorTerakhir", score);
 
@@ -360,6 +395,9 @@ public class EcoBotGameManager : MonoBehaviour
         hasWon = true;
         isChangingScene = true;
 
+        if (sfxSource != null && levelCompleteClip != null)
+            sfxSource.PlayOneShot(levelCompleteClip);
+
         SaveGameResult();
 
         PlayerPrefs.SetInt("JumlahBintang", finalRating);
@@ -386,5 +424,34 @@ public class EcoBotGameManager : MonoBehaviour
 
         Time.timeScale = 1f;
         SceneManager.LoadScene(sceneName);
+    }
+
+    private void UpdateTesting()
+    {
+        if (!enableTesting)
+            return;
+
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+        {
+            score = targetScore;
+            UpdateAllUI();
+            CheckWinCondition();
+
+            Debug.Log("TEST: Skor target tercapai.");
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            WinGame();
+
+            Debug.Log("TEST: Memicu kondisi menang.");
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            GameOver("TEST GAME OVER!");
+
+            Debug.Log("TEST: Memicu kondisi kalah.");
+        }
     }
 }
